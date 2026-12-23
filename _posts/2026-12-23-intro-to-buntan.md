@@ -77,6 +77,18 @@ citri -I lib -e MuseGlimmer15/RX7900XTX --listen -m ~/models/Muse-Glimmer-1.5-30
 
 Rubyはいいぞ。地元のLLMはいいぞ。
 
+## 追記: セットアップに関するおまけ
+
+- boardを変更する前に電源が足りるかどうか調べておきましょう
+  - beforeが5070 Tiだったのでほぼ同程度のpower draw。R9700は300W使う
+- 私はもともとRyzenを使っていたのでRyzenのiGPUが `amdgpu` ドライバを使っていたのでNVIDIA系GPUからのboard swapでデスクトップ環境から追い出される心配がなかった
+- Kubuntu 26.04のカーネルはRDNA4・gfx1201をもともとサポートしていたので特にドライバのインストールが必要なかった
+  - こうやって見るとLinuxで動かすだけならAMD系のほうが摩擦が少ない。Linusが"NVIDIA, f\*\*k you!"って言ったのもわかる気がする。~~私もNVIDIA株が急落してまあまあダメージ食ったのでf\*\*k~~
+- 一方でNVIDIA向けでビルドしていたOllamaとかはCUDA前提で入っていたりするので入れ直しになる
+- 今の画面出力はオンボードのHDMIから出している。これはVRAMを可能な限り多くLLMに割り当てるため。なのでデュアルディスプレイにしてたりする場合に注意が必要
+  - BIOSに入ってDisplay PriorityをInternal GraphicにしたらiGPUを使ってくれるようになったが、そうならない場合もあるとのこと
+
+
 ----
 
 [^1]: 一度キャンセルされて注文しなおしたせいでAmazonの出荷がめちゃくちゃ遅くなって松山を出る当日に届いたのでめちゃくちゃ肝が冷えた
