@@ -28,7 +28,7 @@ Hatena.Star.SiteConfig = {
   {% endif %}
   <p>
     {{ post.content | strip_html | truncate: 100 }} <a href="{{ site.github.url }}{{ post.url }}">Read more</a>
-    <span class="post-date" style="margin-top:3px"><i class="fa fa-calendar" aria-hidden="true"></i> {{ post.date | date: "%B %-d %Y, %H:%M"  }} </span>
+    <span class="post-date" style="margin-top:3px"><i class="fa fa-calendar" aria-hidden="true"></i> {{ post.date | date: "%B %-d %Y, %H:%M"  }} <a href="https://b.hatena.ne.jp/entry/{{ site.url }}{{ post.url }}" class="hatena-bookmark-count"><img src="https://b.hatena.ne.jp/entry/image/{{ site.url }}{{ post.url }}" alt="" loading="lazy" style="display: inline; margin: 0; border: none; vertical-align: middle;" /></a></span>
   </p>
 </div>
 {% endfor %}
