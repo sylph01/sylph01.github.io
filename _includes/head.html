@@ -26,5 +26,8 @@
   {% include google_analytics.html %}
 
   {% seo %}
+  {% if site.author.fediverse %}
+  <meta name="fediverse:creator" content="{{ site.author.fediverse }}">
+  {% endif %}
 
 </head>
